@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ummah's Safe Place</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e6f2e6;
+    text-align: center;
+    color: #333;
+  }
+  header {
+    padding: 2rem;
+    background: #2e8b57;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+  }
+  .leaf-container {
+    margin: 3rem auto;
+    width: 150px;
+    height: 150px;
+    cursor: pointer;
+  }
+  .leaf {
+    width: 100%;
+    height: 100%;
+    background: url('https://i.ibb.co/2S2fR3F/emerald-leaf.png') no-repeat center/contain;
+    animation: breathe 4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .welcome {
+    font-size: 1.2rem;
+    margin-top: 2rem;
+  }
+  .library {
+    margin-top: 2rem;
+  }
+  .library a {
+    display: block;
+    margin: 0.5rem 0;
+    color: #2e8b57;
+    text-decoration: none;
+  }
+  .hidden-form {
+    display: none;
+    margin-top: 2rem;
+  }
+  .form-container {
+    background: #dff0d8;
+    padding: 1.5rem;
+    border-radius: 10px;
+    display: inline-block;
+    text-align: left;
+    max-width: 400px;
+    width: 90%;
+  }
+  .form-container input, .form-container select, .form-container textarea {
+    width: 100%;
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: 1px solid #2e8b57;
+  }
+  .form-container button {
+    padding: 0.5rem 1rem;
+    background: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .exit-btn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    padding: 0.5rem 1rem;
+    background: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>Kindness is the Currency</header>
+
+<div class="leaf-container" id="leaf">
+  <div class="leaf"></div>
+</div>
+
+<div class="welcome">
+  Made for everyone who needs peace, rest, and kindness — this is your safe place.
+</div>
+
+<div class="library">
+  <a href="https://www.allrecipes.com/" target="_blank">Simple Healing Recipes</a>
+  <a href="https://www.youtube.com/watch?v=JfAB1hQd3xQ" target="_blank">Calming Videos</a>
+  <a href="https://www.herbwisdom.com/herb-directory.html" target="_blank">Herbal Remedies</a>
+</div>
+
+<button class="exit-btn" onclick="window.location.href='https://www.allrecipes.com/'">Quick Exit</button>
+
+<!-- Hidden Help Form -->
+<div class="hidden-form" id="hiddenForm">
+  <div class="form-container">
+    <h2>I Need Help</h2>
+    <label>Name (Optional):</label>
+    <input type="text" id="name">
+    
+    <label>Location (Optional):</label>
+    <input type="text" id="location" placeholder="City, Country">
+    
+    <label>Situation:</label>
+    <select id="situation">
+      <option value="safe">I am safe</option>
+      <option value="danger">I am in danger</option>
+      <option value="emergency">Emergency</option>
+      <option value="other">Other</option>
+    </select>
+    
+    <label>Message (Optional):</label>
+    <textarea id="message" rows="3"></textarea>
+    
+    <button onclick="submitForm()">Submit</button>
+    <button onclick="togglePurr()">Toggle Purr</button>
+  </div>
+</div>
+
+<!-- Kitten Purr Audio -->
+<audio id="purrAudio" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let tapCount = 0;
+const leaf = document.getElementById('leaf');
+const hiddenForm = document.getElementById('hiddenForm');
+const purrAudio = document.getElementById('purrAudio');
+
+leaf.addEventListener('click', () => {
+  tapCount++;
+  if (tapCount === 3) {
+    hiddenForm.style.display = 'block';
+    purrAudio.volume = 0.2;
+    purrAudio.play();
+    tapCount = 0; // reset
+  }
+});
+
+function togglePurr() {
+  if (purrAudio.paused) {
+    purrAudio.play();
+  } else {
+    purrAudio.pause();
+  }
+}
+
+function submitForm() {
+  const name = document.getElementById('name').value;
+  const location = document.getElementById('location').value;
+  const situation = document.getElementById('situation').value;
+  const message = document.getElementById('message').value;
+
+  // For local testing, save to localStorage (offline backup)
+  let savedMessages = JSON.parse(localStorage.getItem('ummahsMessages') || '[]');
+  savedMessages.push({ name, location, situation, message, timestamp: new Date() });
+  localStorage.setItem('ummahsMessages', JSON.stringify(savedMessages));
+
+  alert('Message saved safely!');
+  document.getElementById('name').value = '';
+  document.getElementById('location').value = '';
+  document.getElementById('message').value = '';
+  document.getElementById('situation').value = 'safe';
+}
+</script>
+
+</body>
+</html>
