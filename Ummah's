@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ummah’s Safe Place</title>
+  <meta name="description" content="A quiet mercy space for safety, calm, and discreet help." />
+  <style>
+    :root{
+      --bg:#0b1320; --card:#121a2b; --ink:#eaf2ff; --muted:#9fb1d4; --accent:#22c55e; --accent2:#34d399; --danger:#ef4444;
+    }
+    html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:var(--bg);color:var(--ink);}    
+    a{color:var(--accent2);}
+    .wrap{max-width:1000px;margin:0 auto;padding:20px;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(255,255,255,0.03);backdrop-filter: blur(6px);position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(255,255,255,0.06)}
+    .brand{display:flex;gap:10px;align-items:center}
+    .brand .dot{width:12px;height:12px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 24px 4px rgba(34,197,94,.35)}
+    .badge{font-size:12px;color:var(--muted)}
+    .btn{background:#1b273f;border:1px solid rgba(255,255,255,.08);color:var(--ink);padding:10px 14px;border-radius:14px;cursor:pointer;transition:.2s;}
+    .btn:hover{transform:translateY(-1px);}
+    .btn.accent{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a0f1a;border:none}
+    .btn.danger{background:var(--danger);border:none}
+    .grid{display:grid;gap:16px}
+    @media(min-width:800px){.grid.cols-3{grid-template-columns:repeat(3,1fr)}.grid.cols-2{grid-template-columns:repeat(2,1fr)}}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,0.08);padding:18px;border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+    .card h3{margin:0 0 8px 0}
+    .muted{color:var(--muted)}
+    .tiny{font-size:12px;color:var(--muted)}
+    .hidden{display:none}
+    .center{text-align:center}
+    .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);color:#9ff9c9;font-size:12px}
+    .pill{display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);font-size:12px;color:var(--muted);border:1px solid rgba(255,255,255,.08)}/* Jannah floating words */
+.sky{position:relative;height:180px;overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#0b1320,#0e1a33)}
+.word{position:absolute;white-space:nowrap;opacity:.0;animation:float 9s ease-in-out infinite}
+@keyframes float{0%{transform:translateY(30px) translateX(-20px);opacity:0}20%{opacity:.9}50%{transform:translateY(-20px) translateX(10px)}80%{opacity:.9}100%{transform:translateY(30px) translateX(40px);opacity:0}}
+
+/* Quick-hide decoy */
+body.decoy .real{display:none!important}
+body.decoy .decoy{display:block!important}
+.decoy{display:none}
+.decoy .recipe{background:#fff;color:#222;border-radius:12px;padding:16px}
+.decoy h2{color:#111}
+
+/* Low-stimulus mode */
+body.lowstim, body.lowstim *{animation:none!important;transition:none!important}
+body.lowstim{background:#0a0a0a;color:#d8d8d8}
+
+/* Print coupons only */
+@media print{
+  .no-print{display:none!important}
+  #coupon-sheet{display:block!important}
+  body{background:#fff;color:#000}
+  .card{box-shadow:none;border:1px solid #000}
+}
+
+  </style>
+</head>
+<body>
+  <div class="topbar no-print">
+    <div class="brand" title="Tap the green dot 3× to toggle hidden panel">
+      <div class="dot" id="secretDot"></div>
+      <div>
+        <strong>Ummah’s Safe Place</strong><div class="badge">made by the Ummah, for the Ummah — for Allah’s sake</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center">
+      <button class="btn" id="lowStimBtn" title="Reduce motion & visual load">Low‑stimulus</button>
+      <button class="btn danger" id="quickHideBtn" title="Switch to recipe page (ESC)">Quick Hide</button>
+    </div>
+  </div>  <!-- Decoy page (recipes) -->  <div class="wrap decoy" id="decoyPage">
+    <h2>Family Recipes Finder</h2>
+    <div class="grid cols-3">
+      <div class="recipe">
+        <h3>Hearty Lentil Soup</h3>
+        <p>Simple, nourishing, budget‑friendly.</p>
+      </div>
+      <div class="recipe">
+        <h3>Garlic Lemon Rice</h3>
+        <p>Fluffy, fragrant, fast.</p>
+      </div>
+      <div class="recipe">
+        <h3>Chickpea Wraps</h3>
+        <p>Protein‑rich, kid‑friendly.</p>
+      </div>
+    </div>
+    <p class="tiny">(Press ESC again to return.)</p>
+  </div>  <!-- Real site -->  <div class="wrap real">
+    <div class="card center">
+      <div class="tag">Mercy Survival Toolkit</div>
+      <h2 style="margin:10px 0 6px 0">Quiet help, no pressure</h2>
+      <p class="muted">Private buttons that comfort without asking anything from you. Breathe. You’re not alone.</p>
+      <div class="grid cols-3" style="margin-top:14px">
+        <button class="btn accent" data-action="comfort">I can’t cry but I need comfort</button>
+        <button class="btn" data-action="dua">Du’a without guilt</button>
+        <button class="btn" data-action="jannah">Show me Jannah (words)</button>
+        <button class="btn" data-action="allahloves">Remind me Allah loves me</button>
+        <button class="btn" data-action="breathe">Let me breathe</button>
+        <button class="btn" data-action="drowning">I’m drowning again</button>
+      </div>
+      <div style="margin-top:16px" class="tiny">Emergency quick‑hide: press <strong>ESC</strong> any time.</div>
+    </div><div class="grid cols-2" style="margin-top:16px">
+  <div class="card" id="comfortCard">
+    <h3>Soft Calm</h3>
+    <p class="muted">Press play for a gentle “kitten‑purr” style sound. No words, no judgement.</p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0">
+      <button class="btn" id="purrPlayBtn">Play Purr</button>
+      <button class="btn" id="purrStopBtn">Stop</button>
+      <span class="pill">loops locally • no internet</span>
+    </div>
+    <div class="tiny">If sound is risky, mute your device. Low‑stimulus mode reduces motion.</div>
+  </div>
+
+  <div class="card" id="jannahCard">
+    <h3>Jannah Words (not images)</h3>
+    <div class="sky" id="sky"></div>
+    <div class="tiny" style="margin-top:8px">“With hardship comes ease.” • “Allah does not burden a soul beyond its capacity.” • Flowing right‑to‑left reminder.</div>
+  </div>
+
+  <div class="card" id="duaCard">
+    <h3>Du’a Bank</h3>
+    <p class="muted">Tap to reveal one at a time. Sit with it. No pressure to speak.</p>
+    <div id="duaList" style="display:flex; gap:8px; flex-wrap:wrap"></div>
+  </div>
+
+  <div class="card" id="breatheCard">
+    <h3>Breathe With Me</h3>
+    <p class="muted">Follow the ring: in 4 • hold 4 • out 6. Repeat 5 times.</p>
+    <canvas id="breathCanvas" width="300" height="300" style="max-width:100%"></canvas>
+  </div>
+
+  <div class="card" id="tiredCard">
+    <div class="tag">Hidden: When you’re too tired to explain</div>
+    <p class="muted">Click the green dot (top left) 3× to toggle. Contents: crisis card, emergency nourishment, baby‑trying notes, legal quick‑paths.</p>
+    <div id="tiredPanel" class="hidden">
+      <h3>Crisis Card</h3>
+      <ul>
+        <li>My body needs: water • electrolytes • gentle carbs • warmth • quiet</li>
+        <li>My safe signal: thumb tucked into palm, fingers closed over it (🖐️🤞➡️)</li>
+        <li>Words I can show: “I need a break. It hurts.”</li>
+      </ul>
+      <h3>Emergency Nourishment</h3>
+      <p>Magnesium‑free • dairy‑free • gluten‑free • soy‑free ideas: plain rice + olive oil; baked potato + salt; banana + water; chicken broth; oats (if tolerated, GF certified).</p>
+      <h3>Trying for a Baby (in pain)</h3>
+      <p class="muted">Gentle reminders: rest > stress; hydrate; medical help is mercy; Allah sees your effort.</p>
+      <h3>Legal Escape • Smart Circle</h3>
+      <p>Use the decoy below to store evidence locally (audio) and export when safe.</p>
+    </div>
+  </div>
+
+  <div class="card" id="evidenceCard">
+    <div class="tag">Sweepstakes Entry (decoy)</div>
+    <h3>Enter to win unlimited everything 🎉</h3>
+    <p class="muted">Click “Enter” to enable your microphone. Recording stays on your device. You can download and delete it locally.</p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0">
+      <button class="btn accent" id="recordBtn">Enter</button>
+      <button class="btn" id="stopRecordBtn" disabled>Stop</button>
+      <a id="downloadLink" class="btn hidden" download="evidence.webm">Download</a>
+    </div>
+    <div class="tiny">Discreet tip: rename the file later. No data leaves your device from this page.</div>
+  </div>
+
+  <div class="card" id="couponsCard">
+    <h3>Printable Survival Coupons</h3>
+    <p class="muted">Print and cut. Give discreetly. No shame, only mercy.</p>
+    <div id="coupon-sheet" class="grid cols-3">
+      <div class="card"><strong>Hot meal voucher</strong><br/><span class="tiny">Valid anywhere kindness is accepted.</span></div>
+      <div class="card"><strong>Safe ride request</strong><br/><span class="tiny">Please help me get home safely.</span></div>
+      <div class="card"><strong>Quiet room pass</strong><br/><span class="tiny">I need 30 minutes in peace.</span></div>
+      <div class="card"><strong>Prayer break</strong><br/><span class="tiny">Space & time to pray.</span></div>
+      <div class="card"><strong>Water + snack</strong><br/><span class="tiny">I feel weak. Thank you.</span></div>
+      <div class="card"><strong>Call for me</strong><br/><span class="tiny">Please call this number: __________</span></div>
+    </div>
+    <div style="margin-top:10px"><button class="btn" onclick="window.print()">Print coupons</button></div>
+  </div>
+
+  <div class="card" id="healingCard">
+    <h3>Your Safe Place — Islamic Herbal Healing</h3>
+    <p class="muted">Gentle, traditional supports (not medical advice):</p>
+    <ul>
+      <li>Honey & black seed (Nigella sativa) — prophetic remedy;</li>
+      <li>Ginger tea for nausea, warmth;</li>
+      <li>Chamomile for calm & sleep;</li>
+      <li>Peppermint steam for congestion;</li>
+      <li>Zamzam or clean water, bismillah.</li>
+    </ul>
+    <p class="tiny">Always check allergies/conditions. Allah is Ash‑Shafi (The Healer).</p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h3 class="center">Decoy access • “Circly‑click for a free lunch”</h3>
+  <p class="muted center">This page can appear as a harmless recipe finder. Use <strong>Quick Hide</strong> or press <strong>ESC</strong>.</p>
+</div>
+
+<footer class="center" style="margin:24px 0" class="tiny">
+  <div class="tiny">This site stores nothing on a server. Optional recordings stay on your device until you download/delete. Built for safety and mercy.</div>
+</footer>
+
+  </div><script>
+  /********************* Quick Hide / Decoy *********************/
+  const quickHideBtn = document.getElementById('quickHideBtn');
+  function toggleDecoy(force){
+    const isDecoy = document.body.classList.toggle('decoy', force === undefined ? undefined : force);
+  }
+  quickHideBtn.addEventListener('click', ()=>{ document.body.classList.toggle('decoy', true); });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){ document.body.classList.toggle('decoy'); }
+  });
+
+  /********************* Low‑stimulus toggle *********************/
+  const lowStimBtn = document.getElementById('lowStimBtn');
+  lowStimBtn.addEventListener('click', ()=>{
+    document.body.classList.toggle('lowstim');
+  });
+
+  /********************* Secret panel toggle (3× tap) *********************/
+  const secretDot = document.getElementById('secretDot');
+  let tapCount=0, tapTimer=null;
+  secretDot.addEventListener('click', ()=>{
+    tapCount++; clearTimeout(tapTimer);
+    tapTimer = setTimeout(()=>{ tapCount=0; }, 600);
+    if(tapCount>=3){
+      const p = document.getElementById('tiredPanel');
+      p.classList.toggle('hidden');
+      tapCount=0;
+    }
+  });
+
+  /********************* Jannah words *********************/
+  const words = [
+    'وَبَشِّرِ الصَّابِرِينَ',
+    'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+    'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+    'Allah sees you. Allah loves you.',
+    'Mercy is near.',
+  ];
+  const sky = document.getElementById('sky');
+  function spawnWord(){
+    if(document.body.classList.contains('lowstim')) return; // reduce motion
+    const el = document.createElement('div');
+    el.className='word';
+    el.style.left = Math.random()*80 + '%';
+    el.style.top = Math.random()*80 + '%';
+    el.style.fontSize = (18 + Math.random()*14) + 'px';
+    el.style.animationDelay = (Math.random()*2)+'s';
+    el.textContent = words[Math.floor(Math.random()*words.length)];
+    sky.appendChild(el);
+    setTimeout(()=>{ sky.removeChild(el); }, 9000);
+  }
+  setInterval(spawnWord, 1500);
+
+  /********************* Du’a bank *********************/
+  const duas = [
+    'رَبِّ اشْرَحْ لِي صَدْرِي',
+    'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ',
+    'اللَّهُمَّ ارْحَمْنِي وَاهْدِنِي وَاشْفِنِي',
+    'رَبِّ زِدْنِي عِلْمًا وَصَبْرًا',
+    'اللَّهُمَّ اجْعَلْنِي مِنَ الصَّابِرِينَ',
+    'Astaghfirullah wa atubu ilayh'
+  ];
+  const duaList = document.getElementById('duaList');
+  function addDuaChip(txt){
+    const b=document.createElement('button');
+    b.className='btn'; b.textContent='Reveal du’a';
+    b.addEventListener('click',()=>{ b.textContent = txt; b.disabled=true; });
+    duaList.appendChild(b);
+  }
+  duas.forEach(addDuaChip);
+
+  /********************* Breathe ring *********************/
+  const canvas = document.getElementById('breathCanvas');
+  const ctx = canvas.getContext('2d');
+  let t=0; function draw(){
+    const w=canvas.width, h=canvas.height; ctx.clearRect(0,0,w,h);
+    const cx=w/2, cy=h/2;
+    const radius = 60 + Math.sin(t/120)*30; // soft in/out
+    ctx.beginPath(); ctx.arc(cx,cy,radius,0,Math.PI*2); ctx.lineWidth=6; ctx.strokeStyle='rgba(159,177,212,.9)'; ctx.stroke();
+    ctx.font='14px system-ui'; ctx.fillStyle='rgba(234,242,255,.8)';
+    const phase = (Math.sin(t/120)+1)/2; // 0..1
+    const text = phase<0.33? 'Inhale 4' : (phase<0.66? 'Hold 4' : 'Exhale 6');
+    ctx.fillText(text, cx-30, cy+5);
+    if(!document.body.classList.contains('lowstim')) t+=2.2; // pause animation in lowstim
+    requestAnimationFrame(draw);
+  } draw();
+
+  /********************* Purr generator (WebAudio) *********************/
+  let audioCtx=null, purrInterval=null, noiseNode=null, gainNode=null, lfo=null;
+  function startPurr(){
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const bufferSize = 2**14;
+    const node = audioCtx.createScriptProcessor(bufferSize,1,1);
+    const gain = audioCtx.createGain(); gain.gain.value=0.15; // gentle
+    node.onaudioprocess = function(e){
+      const out=e.outputBuffer.getChannelData(0);
+      for(let i=0;i<out.length;i++){
+        // pink-ish noise
+        out[i] = (Math.random()*2-1 + Math.random()*2-1 + Math.random()*2-1)/3;
+      }
+    };
+    const lfoOsc = audioCtx.createOscillator(); lfoOsc.frequency.value=22; // purr rate
+    const lfoGain = audioCtx.createGain(); lfoGain.gain.value=0.25;
+    lfoOsc.connect(lfoGain); lfoGain.connect(gain.gain);
+    node.connect(gain); gain.connect(audioCtx.destination);
+    lfoOsc.start();
+    noiseNode=node; gainNode=gain; lfo=lfoOsc;
+  }
+  function stopPurr(){
+    if(gainNode){ gainNode.disconnect(); gainNode=null; }
+    if(noiseNode){ noiseNode.disconnect(); noiseNode=null; }
+    if(lfo){ try{lfo.stop();}catch{} lfo.disconnect(); lfo=null; }
+  }
+  document.getElementById('purrPlayBtn').addEventListener('click', startPurr);
+  document.getElementById('purrStopBtn').addEventListener('click', stopPurr);
+
+  /********************* Toolkit buttons wiring *********************/
+  const actions = {
+    comfort(){ startPurr(); window.scrollTo({top: document.getElementById('comfortCard').offsetTop-60, behavior:'smooth'}); },
+    dua(){ window.scrollTo({top: document.getElementById('duaCard').offsetTop-60, behavior:'smooth'}); },
+    jannah(){ window.scrollTo({top: document.getElementById('jannahCard').offsetTop-60, behavior:'smooth'}); },
+    allahloves(){ alert('Allah sees your patience and your pain. Allah’s mercy is nearer than your jugular vein. 💚'); },
+    breathe(){ window.scrollTo({top: document.getElementById('breatheCard').offsetTop-60, behavior:'smooth'}); },
+    drowning(){ alert('You are not a burden. You are beloved. Here is a gentle du’a for storms: "HasbiyAllahu la ilaha illa Huwa." 💚'); }
+  };
+  document.querySelectorAll('[data-action]').forEach(btn=>{
+    btn.addEventListener('click', ()=> actions[btn.dataset.action] && actions[btn.dataset.action]());
+  });
+
+  /********************* Local audio evidence recorder (decoy) *********************/
+  let mediaRecorder, chunks=[];
+  const recordBtn = document.getElementById('recordBtn');
+  const stopRecordBtn = document.getElementById('stopRecordBtn');
+  const downloadLink = document.getElementById('downloadLink');
+
+  recordBtn.addEventListener('click', async()=>{
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      mediaRecorder = new MediaRecorder(stream);
+      chunks=[];
+      mediaRecorder.ondataavailable = (e)=>{ if(e.data.size>0) chunks.push(e.data); };
+      mediaRecorder.onstop = ()=>{
+        const blob = new Blob(chunks, {type:'audio/webm'});
+        const url = URL.createObjectURL(blob);
+        downloadLink.href = url;
+        downloadLink.classList.remove('hidden');
+      };
+      mediaRecorder.start();
+      recordBtn.textContent='Recording…';
+      recordBtn.disabled=true; stopRecordBtn.disabled=false;
+    }catch(err){ alert('Microphone not available or permission denied.'); }
+  });
+  stopRecordBtn.addEventListener('click', ()=>{
+    if(mediaRecorder && mediaRecorder.state!=='inactive'){
+      mediaRecorder.stop();
+      recordBtn.textContent='Enter';
+      recordBtn.disabled=false; stopRecordBtn.disabled=true;
+    }
+  });
+
+  /********************* Safety **************/
+  // Auto‑mute purr on page hide
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) stopPurr(); });
+</script>
+</body>
+</html>
